@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papagei oder Prophet? – Wie Sprach-KI funktioniert</title>
+<meta name="description" content="Ein interaktives Spiel darüber, wie große Sprachmodelle (LLMs) funktionieren – und was sie von menschlicher Intelligenz unterscheidet.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦜</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= HUD ================= -->
+<header id="hud">
+  <div class="logo" data-go="start" title="Zum Start">🦜 <span class="full">Papagei oder</span> <span class="p">Prophet?</span></div>
+  <nav class="progress" id="progress" aria-label="Level"></nav>
+  <span class="stat" id="xp" title="Neuronen = deine Punkte">🧠 0</span>
+  <button class="iconbtn" id="btnPlayer" title="Spielername & Spielstand speichern">👤<span class="lbl" id="playerName">Spielstand</span></button>
+  <button class="iconbtn" data-go="map" title="Level-Karte">🗺️<span class="lbl">Karte</span></button>
+  <button class="iconbtn" id="btnGloss" title="Glossar: alle Begriffe">📖<span class="lbl" id="glossCount">0/0</span></button>
+  <button class="iconbtn" id="btnDeck" title="Deine Zweifel-Karten">🃏<span class="lbl" id="deckCount">0/10</span></button>
+  <button class="iconbtn" id="btnSound" title="Ton an/aus">🔇</button>
+</header>
+
+<main>
+
+<!-- ================= START ================= -->
+<section class="screen active" id="start">
+  <div class="hero">
+    <div>
+      <span class="warnsticker">⚠️ Enthält Spuren von Ironie</span>
+      <h1 style="margin-top:1rem">
+        <span class="l1">Papagei</span>
+        <span class="l2">oder</span>
+        <span class="l3">Prophet?</span>
+      </h1>
+      <p class="lead">Ein Spiel in 10 Leveln darüber, wie <b class="t" data-t="llm">Sprach-KI</b> wirklich funktioniert, was sie von Agenten, Bildgeneratoren und deinem eigenen Gehirn unterscheidet – und warum du ihr nicht alles glauben solltest. <b>Auch nicht dieser Website.</b></p>
+      <div class="btn-row">
+        <button class="btn pink big" data-level="1">▶ Spiel starten</button>
+        <button class="btn white" data-go="map">🗺️ Level wählen</button>
+        <button class="btn white" id="btnLoadStart">💾 Spielstand laden</button>
+      </div>
+      <p class="muted" style="margin-top:1.2rem;font-size:.9rem">⏱ ca. 45–60 Minuten · alle <span class="t" data-t="ki">gelb markierten Begriffe</span> kannst du anklicken · Steuerung: Maus oder ← → Pfeiltasten</p>
+    </div>
+    <div>
+      <div class="toki"><div class="bubble"><b class="who">TOKI</b>Hallo! Ich bin Toki. Ich bin ein <b class="t" data-t="token">Token</b> – ein kleines Stück Text in einem Sprachmodell. Ich weiß eigentlich gar nichts. Aber das sage ich sehr überzeugend. 😊</div></div>
+      <div class="toki zweifel right"><div class="bubble"><b class="who">DER ZWEIFEL</b>Und ich bin der Zweifel. Ich tauche immer dann auf, wenn Toki zu selbstbewusst wird. Also ständig. Sammle meine <b>Zweifel-Karten</b> – am Ende diskutieren wir.</div></div>
+    </div>
+  </div>
+  <div class="ticker"><span class="run">+++ KI schreibt Hausarbeiten +++ KI bestellt aus Versehen 400 Luftballons +++ Toki behauptet, Goethe habe ein Gedicht über Algorithmen geschrieben +++ Ein Sprachmodell kann nicht zählen, wie viele ‚r' in ‚Erdbeere' sind +++ Dein Gehirn läuft mit 20 Watt +++ Ist das Intelligenz oder nur sehr viel Statistik? +++ Diese Website wurde von einer KI gebaut. Ja, wirklich. +++</span></div>
+</section>
+
+<!-- ================= KARTE ================= -->
+<section class="screen" id="map">
+  <div class="wrap">
+    <span class="tag">Level-Karte</span>
+    <h2>Wohin geht die Reise?</h2>
+    <p>Du kannst die Level der Reihe nach spielen (empfohlen) oder springen. Jedes Level endet mit einer <b>Zweifel-Karte</b> – einer Frage, über die es sich zu streiten lohnt.</p>
+    <div class="mapgrid" id="mapgrid"></div>
+    <p style="margin-top:2.5rem"><button class="btn white small" id="btnReset">↺ Fortschritt zurücksetzen</button></p>
+  </div>
+</section>
+
+<!-- ================================================================
+     LEVEL 1 – MENSCH ODER MASCHINE
+     ================================================================ -->
+<section class="screen level" data-level="1">
+  <div class="slide cover">
+    <span class="big-emoji">🕵️</span>
+    <span class="tag">Level 1</span>
+    <h2>Mensch oder Maschine?</h2>
+    <p class="sub">Bevor wir in die Maschine reinschauen: ein kleiner Test. Wie gut erkennst du, ob ein Text von einem Menschen oder einer KI stammt?</p>
+    <div class="toki" style="max-width:640px;margin:0 auto;text-align:left"><div class="bubble"><b class="who">TOKI</b>Das ist ganz leicht. Menschen machen Tippfehler, KIs sind höflich. Fertig. Oder? 🤓</div></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">1 · Spiel</span><h2 style="margin:0">Wer hat das geschrieben?</h2></div>
+    <p>Lies die fünf Texte und tippe jeweils auf <b>🧑 Mensch</b> oder <b>🤖 KI</b>. Vertrau deinem Bauchgefühl.</p>
+    <div data-widget="turing"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">1 · Was war das?</span><h2 style="margin:0">Woran erkennen wir „menschlich“?</h2></div>
+    <div class="grid2">
+      <div>
+        <p>Wir halten Texte meist dann für menschlich, wenn sie <b>Fehler</b>, <b>Gefühle</b>, <b>Umgangssprache</b> oder <b>Erinnerungen</b> enthalten. Das Problem: Ein modernes <b class="t" data-t="llm">Sprachmodell</b> hat Milliarden solcher Texte gesehen und kann all das perfekt nachahmen – inklusive Tippfehler und Augenroll-Emoji.</p>
+        <p>Schon 1950 schlug Alan Turing den <b class="t" data-t="turing">Turing-Test</b> vor: Wenn wir eine Maschine im Gespräch nicht von einem Menschen unterscheiden können, sollten wir dann nicht sagen, dass sie denkt?</p>
+        <p>Heute bestehen Chatbots solche Tests regelmäßig. Aber: <b>Sagt das etwas über die Maschine – oder über uns?</b></p>
+      </div>
+      <div>
+        <div class="box pink">
+          <span class="tag pink">🧠 Und beim Menschen?</span>
+          <p>Unser Gehirn ist darauf getrimmt, hinter Sprache einen <i>Jemand</i> zu vermuten. Das nennt man den <b class="t" data-t="elisa">ELIZA-Effekt</b>: Schon 1966 schütteten Menschen einem simplen Programm ihr Herz aus, das nur ihre Sätze umformulierte. Sein Erfinder Joseph Weizenbaum war darüber so erschrocken, dass er zu einem der ersten großen KI-Kritiker wurde.</p>
+        </div>
+        <div class="toki zweifel right"><div class="bubble"><b class="who">DER ZWEIFEL</b>Merke: Dass etwas <i>klingt</i> wie ein Mensch, heißt nicht, dass es <i>denkt</i> wie ein Mensch. Und dass es nicht denkt wie ein Mensch, heißt nicht, dass es gar nicht „denkt“. Kompliziert? Willkommen.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="slide" data-card="1"></section>
+</section>
+
+<!-- ================================================================
+     LEVEL 2 – DIE KI-FAMILIE
+     ================================================================ -->
+<section class="screen level" data-level="2">
+  <div class="slide cover">
+    <span class="big-emoji">🪆</span>
+    <span class="tag">Level 2</span>
+    <h2>Die KI-Familie</h2>
+    <p class="sub">„KI“ ist ein Wort wie „Fahrzeug“: Ein Tretroller und ein Containerschiff sind beides. Lass uns die Familie sortieren.</p>
+    <div class="toki" style="max-width:640px;margin:0 auto;text-align:left"><div class="bubble"><b class="who">TOKI</b>Ich bin übrigens ein LLM. Das ist wie KI, nur mit mehr Buchstaben. Und mehr Hype.</div></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">2 · Matroschka</span><h2 style="margin:0">Wer steckt in wem?</h2></div>
+    <p>Klick auf die Ringe – von außen nach innen. Jede Schicht ist ein Teil der vorherigen.</p>
+    <div data-widget="matroschka"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">2 · Sortierspiel</span><h2 style="margin:0">Wohin gehört das?</h2></div>
+    <p>Klick erst auf ein Kärtchen, dann auf die passende Kiste (oder zieh es hinein). Danach: <b>Prüfen</b>.</p>
+    <div data-widget="sort"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">2 · Einordnen</span><h2 style="margin:0">„Mit KI“ – der neue Glitzer</h2></div>
+    <div class="grid2">
+      <div>
+        <p>Es gibt Zahnbürsten „mit KI“, Kühlschränke „mit KI“, Waschmaschinen „mit KI“. Oft steckt darin ein simpler <b class="t" data-t="algorithmus">Algorithmus</b>, der schon 1995 existierte. Der Begriff <b class="t" data-t="ki">Künstliche Intelligenz</b> wurde 1955 übrigens auch für einen Förderantrag erfunden. Marketing war von Anfang an dabei.</p>
+        <p>Was die heutige Aufregung auslöst, ist vor allem <b class="t" data-t="genai">generative KI</b> – und darunter die <b class="t" data-t="llm">großen Sprachmodelle</b>. Und neuerdings: <b class="t" data-t="agent">Agenten</b>, also LLMs, die Dinge <i>tun</i>. Zu denen kommen wir in Level 9.</p>
+        <div class="callout"><b>Merksatz:</b> Jedes LLM ist KI. Aber nicht jede KI ist ein LLM. Und nicht alles, auf dem „KI“ steht, ist überhaupt eine.</div>
+      </div>
+      <div>
+        <div class="box pink">
+          <span class="tag pink">🧠 Und beim Menschen?</span>
+          <p>Menschliche Intelligenz lässt sich nicht so sauber in Ringe sortieren. Du erkennst Gesichter (wie Deep Learning), erfindest Geschichten (wie generative KI), handelst in der Welt (wie ein Agent) – <b>gleichzeitig, mit einem Körper, mit Gefühlen und einer Lebensgeschichte</b>. Die KI-Familie besteht aus Spezialist:innen. Du bist ein ziemlich chaotischer Generalist.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="slide" data-card="2"></section>
+</section>
+
+<!-- ================================================================
+     LEVEL 3 – TOKENS
+     ================================================================ -->
+<section class="screen level" data-level="3">
+  <div class="slide cover">
+    <span class="big-emoji">🔢</span>
+    <span class="tag">Level 3</span>
+    <h2>Die Maschine kann nicht lesen</h2>
+    <p class="sub">Ein Sprachmodell sieht keine Buchstaben und keine Wörter. Es sieht <b>Zahlen</b>. Und zwar so:</p>
+    <div class="toki" style="max-width:640px;margin:0 auto;text-align:left"><div class="bubble"><b class="who">TOKI</b>Ich heiße eigentlich <span class="mono">#4821</span>. Toki ist nur mein Künstlername.</div></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">3 · Werkstatt</span><h2 style="margin:0">Der Token-Zerhäcksler</h2></div>
+    <p>Bevor ein <b class="t" data-t="llm">LLM</b> deinen Text bekommt, zerlegt ein <b class="t" data-t="tokenizer">Tokenizer</b> ihn in Stücke: <b class="t" data-t="token">Tokens</b>. Jedes Stück bekommt eine Nummer. <b>Tipp etwas ein</b> und schau zu:</p>
+    <div data-widget="tokenizer"></div>
+    <p class="muted" style="font-size:.85rem">ℹ️ Vereinfachte Simulation. Echte Tokenizer haben rund 50.000–250.000 Tokens im Vokabular, das Prinzip ist aber dasselbe. Das <span class="mono">␣</span> zeigt ein Leerzeichen, das am Token klebt.</p>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">3 · Rätsel</span><h2 style="margin:0">Das Erdbeer-Problem 🍓</h2></div>
+    <div data-widget="strawberry"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">3 · Kritisch</span><h2 style="margin:0">Tokens kosten Geld. Nicht für alle gleich viel.</h2></div>
+    <div class="grid2">
+      <div>
+        <p>KI-Firmen rechnen pro Token ab, und Modelle können nur eine begrenzte Anzahl Tokens auf einmal verarbeiten. Tokenizer werden aber meist aus <b>überwiegend englischen Texten</b> gebaut. Darum werden englische Wörter oft in ein einziges Token gepackt – andere Sprachen in viele Stückchen.</p>
+        <p>Für Sprachen wie Hindi, Amharisch oder Birmanisch braucht derselbe Inhalt mitunter ein Vielfaches an Tokens. Das heißt: <b>teurer, langsamer und oft schlechtere Antworten</b> – für Menschen, deren Sprachen im Internet seltener vorkommen.</p>
+        <p>Probier im Tokenizer mal „<span class="mono">Donaudampfschifffahrtsgesellschaftskapitän</span>“ und dann „<span class="mono">hello world how are you</span>“.</p>
+      </div>
+      <div>
+        <div class="box pink">
+          <span class="tag pink">🧠 Und beim Menschen?</span>
+          <p>Kinder lernen Sprache über <b>Klang, Gesichter, Gesten, Berührung</b>. Lange bevor sie Buchstaben kennen, wissen sie, dass „heiß“ wehtun kann. Wörter sind für uns mit Erfahrungen verknüpft.</p>
+          <p>Für das Modell ist „heiß“ erst einmal nur <span class="mono">#28417</span>. Alles, was es über diese Zahl „weiß“, kommt daher, neben welchen anderen Zahlen sie in Texten stand.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="slide" data-card="3"></section>
+</section>
+
+<!-- ================================================================
+     LEVEL 4 – EMBEDDINGS
+     ================================================================ -->
+<section class="screen level" data-level="4">
+  <div class="slide cover">
+    <span class="big-emoji">🗺️</span>
+    <span class="tag">Level 4</span>
+    <h2>Bedeutung als Landkarte</h2>
+    <p class="sub">Wenn die Maschine nur Zahlen kennt – wie weiß sie dann, dass „Katze“ und „Hund“ mehr gemeinsam haben als „Katze“ und „Croissant“?</p>
+    <div class="toki" style="max-width:640px;margin:0 auto;text-align:left"><div class="bubble"><b class="who">TOKI</b>Ein Wort erkennt man an der Gesellschaft, die es pflegt. Hat mal ein Linguist gesagt. Ich wohne in einer sehr großen WG.</div></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">4 · Karte</span><h2 style="margin:0">Die Bedeutungs-Landkarte</h2></div>
+    <div class="grid2">
+      <div>
+        <div data-widget="embmap"></div>
+      </div>
+      <div>
+        <p>Jedes Token bekommt eine Liste von Zahlen – ein <b class="t" data-t="embedding">Embedding</b>. Man kann sich das als <b>Koordinaten auf einer Landkarte</b> vorstellen. Wörter, die in ähnlichen Sätzen vorkommen („Die ___ schläft auf dem Sofa“), landen nah beieinander.</p>
+        <p><b>Klick ein Wort an</b>, um seine nächsten Nachbarn zu sehen.</p>
+        <p>Diese Karte hat nur 2 Dimensionen (links-rechts, oben-unten). Echte Modelle nutzen <b>Tausende Dimensionen</b>. Jedes Wort ist ein <b class="t" data-t="vektor">Vektor</b> in einem Raum, den sich kein Mensch vorstellen kann.</p>
+        <div class="toki zweifel right"><div class="bubble"><b class="who">DER ZWEIFEL</b>Niemand hat dem Modell gesagt, dass Katzen Tiere sind. Es hat nur gemerkt, dass „Katze“ und „Hund“ oft in ähnlichen Sätzen stehen. Ist das schon Bedeutung?</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">4 · Rechnen mit Wörtern</span><h2 style="margin:0">König − Mann + Frau = ?</h2></div>
+    <p>Weil Wörter Koordinaten sind, kann man mit ihnen <b>rechnen</b>. Der Weg von „Mann“ zu „Frau“ ist auf der Karte ungefähr derselbe Pfeil wie von „König“ zu „Königin“. Probier's aus:</p>
+    <div data-widget="embcalc"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">4 · Kritisch</span><h2 style="margin:0">Die Landkarte hat Vorurteile</h2></div>
+    <p>Die Karte entsteht aus echten Texten – mit allen Klischees, die darin stecken. Forscher:innen fanden 2016 in einem bekannten Embedding: „Mann verhält sich zu Programmierer wie Frau zu … Hausfrau.“ Hier siehst du (vereinfacht), wo Berufe auf der Achse zwischen <b>„er“</b> und <b>„sie“</b> landen, wenn man Texte aus dem Netz nimmt, wie sie sind:</p>
+    <div data-widget="bias"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">4 · Mensch</span><h2 style="margin:0">Was ist eine Zitrone?</h2></div>
+    <div class="vs">
+      <div class="box blue">
+        <span class="tag blue">🤖 Für das Modell</span>
+        <p>„Zitrone“ ist ein Punkt nah an „Limette“, „sauer“, „gelb“, „Tee“, „Vitamin C“. Bedeutung = <b>Nachbarschaft zu anderen Wörtern</b>. Fachbegriff: distributionelle Semantik.</p>
+        <p>Ein Modell, das auch Bilder verarbeitet (<b class="t" data-t="multimodal">multimodal</b>), weiß zusätzlich, welche Pixel-Muster zu „Zitrone“ passen.</p>
+      </div>
+      <div class="mid">🍋</div>
+      <div class="box pink">
+        <span class="tag pink">🧠 Für dich</span>
+        <p>Dir läuft vielleicht gerade das Wasser im Mund zusammen. Du kennst das Gewicht in der Hand, den Geruch an den Fingern, das Gesicht, das man beim Reinbeißen macht. Vielleicht erinnerst du dich an Omas Zitronenkuchen.</p>
+        <p>Bedeutung ist für uns <b>verkörpert</b>: verbunden mit Sinnen, Körper und Erinnerung.</p>
+      </div>
+    </div>
+    <p class="center" style="margin-top:1.2rem"><b>Streitfrage:</b> Fehlt dem Modell dadurch „echtes“ Verstehen – oder ist Bedeutung am Ende auch bei uns nur ein sehr reiches Netz von Verknüpfungen?</p>
+  </div>
+
+  <section class="slide" data-card="4"></section>
+</section>
+
+<!-- ================================================================
+     LEVEL 5 – NÄCHSTES WORT
+     ================================================================ -->
+<section class="screen level" data-level="5">
+  <div class="slide cover">
+    <span class="big-emoji">🎲</span>
+    <span class="tag">Level 5</span>
+    <h2>Das große Raten</h2>
+    <p class="sub">Jetzt kommt das ganze Geheimnis. Bereit? Ein großes Sprachmodell macht im Kern genau <b>eine</b> Sache: <br><span style="font-family:var(--font-head);font-size:1.5em;background:var(--yellow);padding:0 .3em;border:3px solid var(--ink)">Es sagt das nächste Token voraus.</span></p>
+    <div class="toki" style="max-width:640px;margin:0 auto;text-align:left"><div class="bubble"><b class="who">TOKI</b>Immer und immer wieder. Token für Token. Für jeden Satz, den ich je geschrieben habe. Auch für diesen. Und diesen.</div></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">5 · Spiel</span><h2 style="margin:0">Sei das Sprachmodell</h2></div>
+    <p>Unten siehst du ein Mini-Sprachmodell, trainiert auf ~35 albernen Sätzen. Es schaut nur aufs <b>letzte Wort</b> und berechnet, wie <b class="t" data-t="wahrscheinlichkeit">wahrscheinlich</b> jedes mögliche nächste Wort ist. <b>Klick auf ein Wort</b>, um es auszuwählen – oder lass würfeln. Spiel mit der <b class="t" data-t="temperatur">Temperatur</b>!</p>
+    <div data-widget="predict"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">5 · Moment mal</span><h2 style="margin:0">Das soll alles sein?!</h2></div>
+    <div class="grid2">
+      <div>
+        <p>Ja. Und nein. Das Prinzip ist dasselbe wie in deinem Mini-Modell oder der Autokorrektur deines Handys. Der Unterschied liegt in der <b>Größe</b>:</p>
+        <ul class="clean">
+          <li>Dein Mini-Modell schaut auf <b>1 Wort</b> zurück. Ein LLM auf <b>Hunderttausende Tokens</b> (Level 7).</li>
+          <li>Dein Mini-Modell kennt <b>~35 Sätze</b>. Ein LLM hat <b>Billionen Tokens</b> gesehen (Level 6).</li>
+          <li>Dein Mini-Modell zählt nur. Ein LLM hat <b>Hunderte Milliarden <span class="t" data-t="parameter">Parameter</span></b>, die komplexe Muster speichern.</li>
+        </ul>
+        <p>Um das nächste Wort in einem Krimi gut vorherzusagen („Der Mörder ist …“), muss man ziemlich viel über die Geschichte „wissen“. Deshalb entstehen beim Riesen-Raten plötzlich Fähigkeiten, die niemand einprogrammiert hat: Übersetzen, Programmieren, Argumentieren. Das nennt man <b class="t" data-t="emergenz">Emergenz</b>.</p>
+      </div>
+      <div>
+        <div class="box pink">
+          <span class="tag pink">🧠 Und beim Menschen?</span>
+          <p>Überraschung: Auch dein Gehirn sagt ständig vorher. Wenn jemand sagt „Ich hätte gern einen Kaffee mit …“, ist „Milch“ schon in deinem Kopf. Die Neurowissenschaft nennt das <b>Predictive Processing</b>: Das Gehirn als Vorhersage-Maschine.</p>
+          <p>Der Unterschied: Du sprichst, weil du <b>etwas mitteilen willst</b>. Du hast eine Absicht, ein Gegenüber, einen Grund.</p>
+        </div>
+        <div class="toki"><div class="bubble"><b class="who">TOKI</b>Ich will gar nichts. Ich setze nur fort. Wenn du mich fragst, ob ich etwas will, setze ich auch das fort. Mit „Ja, ich möchte …“ – weil das in Texten nun mal so weitergeht.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="slide" data-card="5"></section>
+</section>
+
+<!-- ================================================================
+     LEVEL 6 – TRAINING
+     ================================================================ -->
+<section class="screen level" data-level="6">
+  <div class="slide cover">
+    <span class="big-emoji">🏋️</span>
+    <span class="tag">Level 6</span>
+    <h2>Training</h2>
+    <p class="sub">Wie wird aus einem leeren Haufen Zahlen ein Ding, das Gedichte schreibt? Durch Lesen, sehr viel Lesen. Und durch Erziehung.</p>
+    <div class="toki" style="max-width:640px;margin:0 auto;text-align:left"><div class="bubble"><b class="who">TOKI</b>Ich habe das halbe Internet gelesen. Auch die Kommentarspalten. Bitte nicht nachfragen.</div></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">6 · Rechner</span><h2 style="margin:0">Wie lange würdest DU brauchen?</h2></div>
+    <p>Große aktuelle Modelle werden mit über <b>15 Billionen <span class="t" data-t="token">Tokens</span></b> an <b class="t" data-t="daten">Trainingsdaten</b> trainiert. Wie lange würdest du brauchen, das alles zu lesen?</p>
+    <div data-widget="readcalc"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">6 · Spiel</span><h2 style="margin:0">Dreh an den Reglern!</h2></div>
+    <div data-widget="linefit"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">6 · Ablauf</span><h2 style="margin:0">Vom Text-Monster zum Assistenten</h2></div>
+    <div class="phases">
+      <div class="box phase"><div class="pn">1</div><h3>📚 Vortraining</h3><p>Das Modell liest Billionen Tokens und lernt nur eins: nächstes Token vorhersagen. Danach kann es Sprache – aber es ist ein wildes Text-Monster. Fragst du „Wie backe ich Brot?“, schreibt es vielleicht drei weitere Forenfragen dazu.</p><p class="muted"><b class="t" data-t="pretraining">Pretraining</b> · Monate · Tausende <span class="t" data-t="gpu">GPUs</span> · Millionen Euro</p></div>
+      <div class="box phase"><div class="pn">2</div><h3>🎓 Feinabstimmung</h3><p>Menschen schreiben Beispiel-Dialoge: So fragt jemand, so antwortet ein hilfreicher Assistent. Das Modell lernt die Rolle „Assistent“ und das Frage-Antwort-Format.</p><p class="muted"><b class="t" data-t="finetuning">Fine-Tuning</b></p></div>
+      <div class="box phase"><div class="pn">3</div><h3>👍 Erziehung</h3><p>Menschen bewerten Antworten: „Diese ist besser als jene.“ Das Modell lernt, was Menschen gefallen. Höflich sein, Gefährliches ablehnen, ehrlich sein … oder schmeicheln.</p><p class="muted"><b class="t" data-t="rlhf">RLHF</b> · gemacht von vielen <span class="t" data-t="clickwork">Clickworker:innen</span></p></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">6 · Spiel</span><h2 style="margin:0">Du bist jetzt die Erziehung</h2></div>
+    <p>Du arbeitest als Bewerter:in. Wähle jeweils die Antwort, die du <b>besser</b> findest. Toki lernt aus deinen Klicks.</p>
+    <div data-widget="rlhf"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">6 · Mensch</span><h2 style="margin:0">Lernen: Kind vs. Modell</h2></div>
+    <div class="factrow">
+      <div class="fact"><div class="v">~10–50 Mio.</div>Wörter hört ein Kind grob in seinen ersten Lebensjahren (Schätzungen schwanken stark)</div>
+      <div class="fact"><div class="v">&gt;10 Billionen</div>Wörter liest ein großes Sprachmodell – über 100.000-mal mehr</div>
+      <div class="fact"><div class="v">20 Watt</div>verbraucht dein Gehirn. Etwa wie eine schwache Glühbirne.</div>
+      <div class="fact"><div class="v">~1,5 %</div>des weltweiten Stroms verbrauchten Rechenzentren 2024 (IEA). Tendenz: stark steigend, auch wegen KI.</div>
+    </div>
+    <div class="grid2">
+      <div class="box pink"><span class="tag pink">🧠 Mensch</span><p>Lernt mit wenig Daten, aber mit Körper, Neugier, anderen Menschen und Konsequenzen. Lernt sein Leben lang weiter. Vergisst, verändert sich, wird geprägt.</p></div>
+      <div class="box blue"><span class="tag blue">🤖 LLM</span><p>Lernt mit absurd viel Text, aber ohne Körper und ohne Konsequenzen. Nach dem Training ist es <b>eingefroren</b>: Ein Gespräch mit dir verändert seine Gewichte nicht. Neues Wissen? Nur durch ein neues Training (oder Nachschlagen, Level 8).</p></div>
+    </div>
+  </div>
+
+  <section class="slide" data-card="6"></section>
+</section>
+
+<!-- ================================================================
+     LEVEL 7 – ATTENTION & KONTEXT
+     ================================================================ -->
+<section class="screen level" data-level="7">
+  <div class="slide cover">
+    <span class="big-emoji">🔦</span>
+    <span class="tag">Level 7</span>
+    <h2>Aufmerksamkeit & Gedächtnis</h2>
+    <p class="sub">2017 veröffentlichten Google-Forschende einen Aufsatz mit dem Titel „Attention Is All You Need“. Er erfand den <b class="t" data-t="transformer">Transformer</b> – das „T“ in ChatGPT. Hier ist der Trick dahinter.</p>
+    <div class="toki" style="max-width:640px;margin:0 auto;text-align:left"><div class="bubble"><b class="who">TOKI</b>Aufmerksamkeit ist alles, was ich brauche. Und ein Rechenzentrum. Und Strom. Und Kühlwasser. Aber hauptsächlich Aufmerksamkeit.</div></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">7 · Labor</span><h2 style="margin:0">Worauf bezieht sich „er“?</h2></div>
+    <p>Für jedes Wort berechnet ein Transformer, welche anderen Wörter gerade <b>wichtig</b> dafür sind: <b class="t" data-t="attention">Attention</b>. Die Linien zeigen, wie stark „er“ auf die anderen Wörter „achtet“. <b>Wechsle zwischen „groß“ und „klein“</b> und sieh, wie sich alles ändert. Du kannst auch andere Wörter anklicken.</p>
+    <div data-widget="attention"></div>
+    <p class="muted" style="font-size:.85rem;margin-top:1rem">ℹ️ Vereinfachte Darstellung. Echte Modelle haben Dutzende Schichten mit je Dutzenden „Aufmerksamkeitsköpfen“, die auf ganz verschiedene Dinge achten.</p>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">7 · Experiment</span><h2 style="margin:0">Das Kontextfenster</h2></div>
+    <div class="grid2">
+      <div>
+        <p>Ein Sprachmodell hat kein Gedächtnis im menschlichen Sinn. Es sieht nur, was gerade in sein <b class="t" data-t="kontext">Kontextfenster</b> passt – das bisherige Gespräch. Bei jeder Antwort liest es das komplette Gespräch neu. Was aus dem Fenster fällt, existiert nicht mehr.</p>
+        <p>Hier hat Toki ein winziges Fenster von nur <b>6 Nachrichten</b>. (Echte Modelle: oft Hunderttausende Tokens, ein paar dicke Bücher.)</p>
+        <ol class="clean">
+          <li>Stell dich vor.</li>
+          <li>Plaudere ein bisschen.</li>
+          <li>Frag Toki, wie du heißt.</li>
+        </ol>
+        <div class="box mint" style="font-size:.92rem"><b>Wichtig:</b> Manche Chat-Apps haben eine „Erinnerungsfunktion“. Die speichert Notizen über dich und schiebt sie heimlich wieder ins Kontextfenster. Das Modell selbst erinnert sich trotzdem nicht. <b>Die Firma schon.</b></div>
+      </div>
+      <div data-widget="context"></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">7 · Mensch</span><h2 style="margin:0">Zwei sehr verschiedene Gedächtnisse</h2></div>
+    <div class="vs">
+      <div class="box pink">
+        <span class="tag pink">🧠 Mensch</span>
+        <p><b>Arbeitsgedächtnis:</b> winzig! Etwa 4–7 Dinge gleichzeitig. Versuch mal, dir eine 15-stellige Nummer zu merken.</p>
+        <p><b>Langzeitgedächtnis:</b> riesig, lebenslang, verändert sich bei jedem Erinnern. Ist mit Gefühlen verknüpft. Vergisst, was unwichtig ist – zum Glück.</p>
+        <p><b>Aufmerksamkeit:</b> gelenkt von Interesse, Angst, Hunger, Liebe.</p>
+      </div>
+      <div class="mid">vs</div>
+      <div class="box blue">
+        <span class="tag blue">🤖 LLM</span>
+        <p><b>Kontextfenster:</b> gigantisch! Liest einen ganzen Roman in Sekunden und kann daraus zitieren.</p>
+        <p><b>Langzeitgedächtnis:</b> eingefroren in den Gewichten. Erinnert sich an keine einzige Unterhaltung, nur an Muster aus dem Training.</p>
+        <p><b>Aufmerksamkeit:</b> gewichtete Durchschnitte. Mathematik, kein Interesse.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="slide" data-card="7"></section>
+</section>
+
+<!-- ================================================================
+     LEVEL 8 – HALLUZINATIONEN
+     ================================================================ -->
+<section class="screen level" data-level="8">
+  <div class="slide cover">
+    <span class="big-emoji">🤥</span>
+    <span class="tag">Level 8</span>
+    <h2>Halluzinationen</h2>
+    <p class="sub">Toki lügt nie. Lügen hieße ja, die Wahrheit zu kennen und etwas anderes zu sagen. Toki kennt keine Wahrheit. Toki kennt nur <b>Wahrscheinlichkeiten</b>.</p>
+    <div class="toki" style="max-width:640px;margin:0 auto;text-align:left"><div class="bubble"><b class="who">TOKI</b>Ich bin mir bei allem, was ich sage, zu 100 % sicher. Das ist mein Charme. Und mein Problem.</div></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">8 · Spiel</span><h2 style="margin:0">Der Lügendetektor</h2></div>
+    <p>Toki erzählt dir Fakten. Manche stimmen, manche sind <b class="t" data-t="halluzination">halluziniert</b>. Achte auf die Sicherheits-Anzeige. (Hilft sie dir?)</p>
+    <div data-widget="hallu"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">8 · Warum?</span><h2 style="margin:0">Plausibel ≠ wahr</h2></div>
+    <div class="grid2">
+      <div>
+        <p>Ein Sprachmodell ist darauf trainiert, <b>plausiblen Text</b> zu erzeugen: Text, der so aussieht, wie Text an dieser Stelle normalerweise aussieht. Eine Quellenangabe sieht normalerweise so aus: „Nachname & Nachname (Jahr), Zeitschrift, Seite“. Also erzeugt es genau so etwas. Ob die Quelle existiert, ist für das Wort-Raten egal.</p>
+        <p><b>Gegenmittel:</b></p>
+        <ul class="clean">
+          <li>🔎 Das Modell erst nachschlagen lassen (Websuche, Dokumente): <b class="t" data-t="rag">RAG</b>. Hilft viel, aber nicht immer.</li>
+          <li>📎 Nach Quellen fragen – und sie <b>selbst</b> öffnen.</li>
+          <li>🧠 Bei Zahlen, Namen, Zitaten, Gesundheit, Recht, Geld: <b>immer</b> prüfen.</li>
+        </ul>
+        <p class="muted" style="font-size:.9rem">Übrigens: Viele kritisieren das Wort „Halluzination“, weil es der Maschine ein Erleben unterstellt. Alternativen: „Konfabulation“ oder schlicht „Fehler“.</p>
+      </div>
+      <div>
+        <div class="box pink">
+          <span class="tag pink">🧠 Und beim Menschen?</span>
+          <p>Wir sind ziemlich gut im Halluzinieren. In einem berühmten Experiment (Loftus & Palmer, 1974) erinnerten sich Menschen an Glasscherben bei einem Autounfall, den sie in einem Video gesehen hatten – nur weil man sie gefragt hatte, wie schnell die Autos „ineinander krachten“. Es gab keine Scherben.</p>
+          <p>Unterschied: Menschen <b>tragen Verantwortung</b> für das, was sie behaupten. Sie können sich schämen, entschuldigen, dazulernen. Und wir haben gelernt, einander unterschiedlich viel zu glauben.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="slide" data-card="8"></section>
+</section>
+
+<!-- ================================================================
+     LEVEL 9 – AGENTEN
+     ================================================================ -->
+<section class="screen level" data-level="9">
+  <div class="slide cover">
+    <span class="big-emoji">🦾</span>
+    <span class="tag">Level 9</span>
+    <h2>Toki bekommt Hände</h2>
+    <p class="sub">Ein Chatbot redet. Ein <b class="t" data-t="agent">Agent</b> handelt. Was passiert, wenn ein Wort-Vorhersager plötzlich E-Mails verschicken, im Internet einkaufen und Programme ausführen kann?</p>
+    <div class="toki" style="max-width:640px;margin:0 auto;text-align:left"><div class="bubble"><b class="who">TOKI</b>Endlich! Ich habe schon so viele Pläne. Also … ich habe Texte, die wie Pläne aussehen.</div></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">9 · Simulator</span><h2 style="margin:0">Plane meine Geburtstagsparty!</h2></div>
+    <p>Ein Agent = <b>LLM + Werkzeuge + Schleife</b>. Das LLM überlegt, ruft ein Werkzeug auf (<b class="t" data-t="tool">Tool Use</b>), schaut sich das Ergebnis an und überlegt weiter – bis es glaubt, fertig zu sein.</p>
+    <div class="loopdia"><span class="n" data-step="denken">💭 Denken</span>→<span class="n" data-step="handeln">🔧 Handeln</span>→<span class="n" data-step="beobachten">👀 Beobachten</span>→<span>↺</span></div>
+    <div data-widget="agent"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">9 · Team</span><h2 style="margin:0">Agentic Systems: Wenn KIs im Team arbeiten</h2></div>
+    <div class="grid2">
+      <div>
+        <p>In einem <b class="t" data-t="agentic">agentischen System</b> arbeiten mehrere Agenten zusammen, jeder mit eigener Rolle. Ein Chef-Agent verteilt Aufgaben, andere recherchieren, schreiben, prüfen. Das klingt nach Firma – und wird auch so verkauft: „digitale Mitarbeitende“.</p>
+        <p><b>Lass das Team einen Bericht schreiben.</b> Dann probier es nochmal mit einem eingeschleusten Fehler.</p>
+        <div class="btn-row" style="margin:1rem 0">
+          <button class="btn green" id="teamRun">▶ Bericht erstellen</button>
+          <button class="btn pink" id="teamErr">🐛 Mit Fehler</button>
+        </div>
+        <div class="agentlog" id="teamLog" style="min-height:180px;max-height:260px"></div>
+      </div>
+      <div data-widget="team"></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">9 · Überblick</span><h2 style="margin:0">Die große Vergleichstabelle</h2></div>
+    <p>Fahr mit der Maus über eine Spalte. Achte besonders auf die letzte. ✔ = ja · ✖ = nein · 〰 = teilweise · ❓ = umstritten</p>
+    <div class="tablewrap">
+    <table class="cmp-table" id="cmpTable">
+      <thead><tr><th></th><th>📏 Regel-KI</th><th>🔍 Maschinelles Lernen</th><th>🎨 Generative KI</th><th>💬 LLM / Chatbot</th><th>🦾 KI-Agent</th><th>🕸️ Agentic System</th><th>🧠 Mensch</th></tr></thead>
+      <tbody>
+        <tr><td>Was macht es?</td><td>folgt festen Regeln</td><td>erkennt Muster, sortiert, sagt vorher</td><td>erzeugt Bilder, Töne, Texte</td><td>setzt Text fort, „unterhält sich“</td><td>plant & handelt mit Werkzeugen</td><td>mehrere Agenten teilen sich Aufgaben</td><td>all das – und lebt</td></tr>
+        <tr><td>Lernt aus Daten?</td><td class="y">✖</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔ <small>(über sein LLM)</small></td><td class="y">✔</td><td class="y">✔ <small>lebenslang, aus wenig</small></td></tr>
+        <tr><td>Lernt nach dem Training weiter?</td><td class="y">✖</td><td class="y">〰</td><td class="y">✖</td><td class="y">✖ <small>nur im Gespräch</small></td><td class="y">〰 <small>über Notizen</small></td><td class="y">〰</td><td class="y">✔</td></tr>
+        <tr><td>Erzeugt Neues?</td><td class="y">✖</td><td class="y">✖</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+        <tr><td>Handelt in der Welt?</td><td class="y">〰</td><td class="y">✖</td><td class="y">✖</td><td class="y">✖</td><td class="y">✔ <small>digital</small></td><td class="y">✔</td><td class="y">✔ <small>mit Körper</small></td></tr>
+        <tr><td>Hat eigene Ziele?</td><td class="y">✖</td><td class="y">✖</td><td class="y">✖</td><td class="y">❓</td><td class="y">❓ <small>bekommt Ziele</small></td><td class="y">❓</td><td class="y">✔</td></tr>
+        <tr><td>Versteht, was es tut?</td><td class="y">✖</td><td class="y">✖</td><td class="y">❓</td><td class="y">❓</td><td class="y">❓</td><td class="y">❓</td><td class="y">✔ <small>meistens</small></td></tr>
+        <tr><td>Fühlt etwas?</td><td class="y">✖</td><td class="y">✖</td><td class="y">✖</td><td class="y">❓ <small>sehr wahrscheinlich nicht</small></td><td class="y">❓</td><td class="y">❓</td><td class="y">✔</td></tr>
+        <tr><td>Wer ist verantwortlich?</td><td>Programmierer:innen</td><td>Entwickler:innen & Datenlieferanten</td><td>❓</td><td>❓</td><td>❓❓</td><td>❓❓❓</td><td>die Person selbst</td></tr>
+        <tr><td>Beispiel</td><td>Schachcomputer 1997, Navi</td><td>Spamfilter, Empfehlungen</td><td>Bildgenerator, Musik-KI</td><td>ChatGPT, Claude, Gemini</td><td>Coding-Agent, Buchungs-Agent</td><td>KI-„Forschungsteams“</td><td>du</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="toki zweifel right"><div class="bubble"><b class="who">DER ZWEIFEL</b>Fällt dir die Zeile „Wer ist verantwortlich?“ auf? Je selbstständiger das System, desto mehr Fragezeichen. Das ist kein Zufall. Das ist die eigentliche politische Frage.</div></div>
+  </div>
+
+  <section class="slide" data-card="9"></section>
+</section>
+
+<!-- ================================================================
+     LEVEL 10 – MENSCH VS MASCHINE
+     ================================================================ -->
+<section class="screen level" data-level="10">
+  <div class="slide cover">
+    <span class="big-emoji">🥊</span>
+    <span class="tag">Level 10</span>
+    <h2>Mensch vs. Maschine</h2>
+    <p class="sub">Das finale Duell. Aber Achtung: Vielleicht gibt es gar keinen Sieger. Vielleicht ist schon die Frage falsch gestellt.</p>
+    <div class="toki" style="max-width:640px;margin:0 auto;text-align:left"><div class="bubble"><b class="who">TOKI</b>In der linken Ecke: 86 Milliarden Neuronen, 20 Watt, Kaffeedurst! In der rechten Ecke: ich! Ding ding ding! 🔔</div></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">10 · Quiz</span><h2 style="margin:0">Wer war's?</h2></div>
+    <div data-widget="whoquiz"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">10 · Gedankenexperiment</span><h2 style="margin:0">Das Chinesische Zimmer</h2></div>
+    <p>Der Philosoph John Searle erfand 1980 dieses Gedankenexperiment (<b class="t" data-t="chineseroom">Chinesisches Zimmer</b>). <b>Du bist jetzt drin.</b> Du sprichst kein Chinesisch. Durch einen Schlitz kommen Zettel. Du hast ein Regelbuch. Leg los.</p>
+    <div data-widget="room"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">10 · Debatte</span><h2 style="margin:0">Papagei oder Prophet?</h2></div>
+    <p>Hier ist die Frage, über die sich Forschende wirklich streiten. Lies beide Seiten. Dann bezieh Position.</p>
+    <div class="vs">
+      <div class="box yellow">
+        <span class="tag">🦜 Team Papagei</span>
+        <p>LLMs sind <b class="t" data-t="parrot">„stochastische Papageien“</b>: Sie fügen Sprachformen nach Wahrscheinlichkeit zusammen, ohne Bezug zur Welt. Sie haben nie etwas gesehen, angefasst, gewollt. Was wie Verstehen aussieht, projizieren <i>wir</i> hinein (ELIZA-Effekt). Halluzinationen und Zählfehler zeigen: Da ist niemand.</p>
+      </div>
+      <div class="mid">⚔️</div>
+      <div class="box lila">
+        <span class="tag" style="background:var(--lila);color:#fff">🔮 Team Prophet</span>
+        <p>Wer Text extrem gut vorhersagen will, muss die Welt dahinter modellieren. Studien finden in LLMs innere Darstellungen von Spielbrettern, Orten und Zeit (<b class="t" data-t="weltmodell">Weltmodelle</b>). Sie lösen neue Aufgaben, die nicht im Training waren. Und Menschen machen auch Fehler – sind sie deshalb nicht intelligent?</p>
+      </div>
+    </div>
+    <div class="box" style="margin-top:1.4rem">
+      <p class="center"><b>Und du? Wo stehst du?</b></p>
+      <div data-widget="debate"></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">10 · Bilanz</span><h2 style="margin:0">Was wir wirklich wissen (und was nicht)</h2></div>
+    <div class="grid3">
+      <div class="box green"><span class="tag green">✔ ziemlich sicher</span><ul class="clean"><li>LLMs sagen Tokens vorher, auf Basis gelernter Muster.</li><li>Sie haben keinen Körper und keine eigenen Erlebnisse in der Welt.</li><li>Sie lernen nach dem Training nicht dauerhaft weiter.</li><li>Sie können überzeugend falsch liegen.</li><li>Sie übernehmen Verzerrungen aus ihren Daten.</li><li>Hinter ihnen steckt viel menschliche Arbeit, Energie und Geld.</li></ul></div>
+      <div class="box yellow"><span class="tag">❓ umstritten</span><ul class="clean"><li>Ob sie in irgendeinem Sinn „verstehen“.</li><li>Wie viel „Weltmodell“ in ihnen steckt.</li><li>Ob reine Vergrößerung zu „allgemeiner“ Intelligenz führt (<span class="t" data-t="agi">AGI</span>).</li><li>Ob sie je so etwas wie <span class="t" data-t="bewusstsein">Bewusstsein</span> haben könnten.</li><li>Wie man sie zuverlässig sicher macht (<span class="t" data-t="alignment">Alignment</span>).</li></ul></div>
+      <div class="box pink"><span class="tag pink">🧠 und wir?</span><ul class="clean"><li>Auch menschliche Intelligenz ist wissenschaftlich nicht vollständig verstanden.</li><li>Auch wir sagen vorher, konfabulieren, haben Vorurteile.</li><li>Aber wir haben Körper, Gefühle, Beziehungen, Sterblichkeit – und Verantwortung.</li><li>Vielleicht lehrt uns KI vor allem etwas über <b>uns selbst</b>.</li></ul></div>
+    </div>
+  </div>
+
+  <section class="slide" data-card="10"></section>
+</section>
+
+<!-- ================================================================
+     FINALE
+     ================================================================ -->
+<section class="screen level" data-level="11">
+  <div class="slide cover">
+    <span class="big-emoji">🏁</span>
+    <span class="tag">Finale</span>
+    <h2>Geschafft. Fast.</h2>
+    <p class="sub">Du weißt jetzt, wie ein Sprachmodell funktioniert: Tokens, Embeddings, Vorhersage, Training, Attention, Halluzinationen, Agenten. Jetzt kommt der wichtigste Teil: <b>Was denkst DU darüber?</b></p>
+    <div class="toki zweifel" style="max-width:640px;margin:0 auto;text-align:left"><div class="bubble"><b class="who">DER ZWEIFEL</b>Mein großer Auftritt! Keine richtigen Antworten, keine Punkte für die „richtige“ Meinung. Nur ehrlich sein.</div></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">Finale · Barometer</span><h2 style="margin:0">Das Thesen-Barometer</h2></div>
+    <p>Schieb die Regler: Wie sehr stimmst du zu? Es gibt kein Richtig und kein Falsch – aber es gibt Gründe. Versuch, für deine Position einen zu finden.</p>
+    <div data-widget="theses"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">Finale · Profil</span><h2 style="margin:0">Dein KI-Profil</h2></div>
+    <div data-widget="profile"></div>
+  </div>
+
+  <div class="slide">
+    <div class="level-head"><span class="lvnum">Finale · Deck</span><h2 style="margin:0">Deine Zweifel-Karten</h2></div>
+    <p>Das ist dein Deck. <b>Klick die Karten an, um sie umzudrehen.</b> Druck sie aus, schneide sie aus und leg sie auf den Tisch: in der Mensa, im Seminar, beim Familienessen. Zieht eine, diskutiert.</p>
+    <div class="btn-row" style="margin-bottom:1rem"><button class="btn blue" id="btnPrint">🖨️ Karten drucken</button></div>
+    <div class="deckgrid" id="finalDeck"></div>
+  </div>
+
+  <div class="slide">
+    <div class="final-twist">
+      <span class="tag pink">Plot-Twist</span>
+      <h2>Diese Website wurde von einem LLM gebaut.</h2>
+      <p style="font-size:1.15rem">Jeder Text, jedes Spiel, jeder Witz, Toki und der Zweifel: geschrieben von einem großen Sprachmodell. Auf Anfrage eines Menschen, der wollte, dass andere Menschen kritisch über KI nachdenken.</p>
+      <p style="font-size:1.15rem">Also: Ein Wort-Vorhersager hat dir gerade erklärt, dass man Wort-Vorhersagern nicht blind vertrauen soll. <b style="color:var(--yellow)">Hast du ihm geglaubt?</b></p>
+      <ul class="clean" style="font-size:1.05rem">
+        <li>Welche Aussagen auf dieser Seite hast du einfach übernommen?</li>
+        <li>Hast du eine einzige Quelle überprüft?</li>
+        <li>Ändert es etwas an dem, was du gelernt hast, dass eine KI es geschrieben hat? Warum (nicht)?</li>
+        <li>Wer ist hier eigentlich der Autor: die KI, der Mensch, der sie beauftragt hat, oder die Millionen Menschen, deren Texte im Training steckten?</li>
+      </ul>
+      <p style="font-size:1.15rem;margin-bottom:0">Genau das ist der Punkt. 🦜🔮</p>
+    </div>
+    <div class="box" style="margin-top:1.6rem">
+      <span class="tag">📚 Quellen zum Selber-Prüfen</span>
+      <p>Bitte tu es wirklich. Ein Sprachmodell kann sich auch bei Quellen irren.</p>
+      <ol class="sources" id="sourcelist"></ol>
+    </div>
+    <p class="center" style="margin-top:2rem">
+      <button class="btn pink big" id="btnConfetti">🎉 Fertig!</button>
+      <button class="btn white" data-go="map">🗺️ Zur Karte</button>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= Navigation unten ================= -->
+<nav id="slidenav">
+  <button class="btn white small" id="prevBtn">← Zurück</button>
+  <div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:.8rem"><span class="hint">← → Pfeiltasten</span><button class="btn small" id="nextBtn">Weiter →</button></div>
+</nav>
+
+<!-- ================= Overlays ================= -->
+<div id="pop"></div>
+
+<div class="overlay" id="glossOverlay">
+  <div class="panel">
+    <button class="btn white small x" data-close>✕</button>
+    <span class="tag">📖 Glossar</span>
+    <h2>Alle Begriffe</h2>
+    <p>Grün = schon entdeckt. Jeder Begriff mit dem Vergleich zum Menschen 🧠.</p>
+    <input id="gsearch" type="search" placeholder="Begriff suchen …">
+    <div class="glosslist" id="glosslist"></div>
+  </div>
+</div>
+
+<div class="overlay" id="deckOverlay">
+  <div class="panel">
+    <button class="btn white small x" data-close>✕</button>
+    <span class="tag pink">🃏 Zweifel-Deck</span>
+    <h2>Deine Zweifel-Karten</h2>
+    <p>Jedes Level schaltet eine Karte frei. Klick zum Umdrehen.</p>
+    <div class="deckgrid" id="deckgrid"></div>
+  </div>
+</div>
+
+
+<div class="overlay" id="saveOverlay">
+  <div class="panel" style="max-width:720px">
+    <button class="btn white small x" data-close>✕</button>
+    <span class="tag blue">👤 Spielstand</span>
+    <h2>Speichern & auf einem anderen Gerät weiterspielen</h2>
+    <p class="muted" style="font-size:.92rem">Dein Fortschritt wird automatisch in diesem Browser gespeichert. Um auf einem anderen Gerät weiterzuspielen, schick dir deinen <b>persönlichen Spielstand-Link</b> (z. B. per WhatsApp oder Mail an dich selbst) und öffne ihn dort. Es gibt keinen Server: Der Spielstand steckt im Link selbst.</p>
+
+    <div class="box" style="margin-top:1rem">
+      <h3>1. Wie heißt du?</h3>
+      <div class="btn-row"><input class="textin" id="pname" maxlength="24" placeholder="Spielername, z. B. Oma Hilde" style="flex:1;min-width:200px"><button class="btn blue small" id="pnameSave">✔ Speichern</button></div>
+      <p class="muted" id="pstats" style="margin:.7rem 0 0;font-size:.9rem"></p>
+    </div>
+
+    <div class="box yellow">
+      <h3>2. Spielstand-Link sichern</h3>
+      <div class="btn-row">
+        <button class="btn pink" id="linkCopy">🔗 Link kopieren</button>
+        <button class="btn white" id="linkShare">📤 Teilen …</button>
+      </div>
+      <input class="textin" id="linkOut" readonly style="width:100%;margin-top:.8rem;font-size:.8rem;font-family:var(--font-mono)">
+      <p style="margin:.6rem 0 0;font-size:.88rem">⚠️ Der Link ist ein <b>Schnappschuss</b>. Wenn du weiterspielst, hol dir danach einen neuen Link.</p>
+    </div>
+
+    <div class="box">
+      <h3>3. Spielstand laden</h3>
+      <p style="font-size:.92rem;margin-bottom:.5rem">Link oder Code hier einfügen (oder den Link einfach im Browser öffnen):</p>
+      <div class="btn-row"><input class="textin" id="codeIn" placeholder="Link oder Spielstand-Code einfügen" style="flex:1;min-width:200px"><button class="btn green small" id="codeLoad">📥 Laden</button></div>
+      <p id="codeMsg" style="margin:.6rem 0 0;font-size:.92rem"></p>
+    </div>
+
+    <div class="box pink">
+      <h3>👥 Jemand anderes will auf diesem Gerät spielen?</h3>
+      <p style="font-size:.92rem">Sichere zuerst deinen Link (Schritt 2). Dann kannst du hier neu anfangen. Dein Spielstand ist danach nur noch über deinen Link erreichbar.</p>
+      <button class="btn white small" id="newPlayer">🆕 Neue:n Spieler:in starten</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="importOverlay">
+  <div class="panel" style="max-width:560px;text-align:center">
+    <span style="font-size:3.5rem">💾</span>
+    <h2 id="impTitle">Spielstand gefunden!</h2>
+    <p id="impText"></p>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn pink big" id="impYes">▶ Laden & weiterspielen</button>
+      <button class="btn white" id="impNo">Nein, danke</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<div id="printarea"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/levels.js"></script>
+</body>
+</html>
