@@ -20,6 +20,8 @@
   <button class="iconbtn" id="btnGloss" title="Glossar: alle Begriffe">📖<span class="lbl" id="glossCount">0/0</span></button>
   <button class="iconbtn" id="btnDeck" title="Deine Zweifel-Karten">🃏<span class="lbl" id="deckCount">0/10</span></button>
   <button class="iconbtn" id="btnSound" title="Ton an/aus">🔇</button>
+  <button class="iconbtn cozy-only" id="btnTextSize" title="Schrift größer oder kleiner machen">🔍<span class="lbl">Schrift: groß</span></button>
+  <button class="iconbtn cozy-only" data-go="start" title="Zur Startseite">🏠<span class="lbl">Start</span></button>
 </header>
 
 <main>
@@ -40,6 +42,11 @@
         <button class="btn white" data-go="map">🗺️ Level wählen</button>
         <button class="btn white" id="btnLoadStart">💾 Spielstand laden</button>
       </div>
+      <button class="kk-choice" data-kk-start>
+        <span class="kk-choice-e" aria-hidden="true">☕🍰</span>
+        <span class="kk-choice-t"><b>Lieber gemütlich?</b>Die Kaffee-und-Kuchen-Runde: KI in Ruhe erklärt, mit großer Schrift, ohne Fachwörter und mit kleinen Mitmach-Spielen. Etwa 20 Minuten.</span>
+        <span class="kk-choice-go">Los geht's →</span>
+      </button>
       <p class="muted" style="margin-top:1.2rem;font-size:.9rem">⏱ ca. 45–60 Minuten · alle <span class="t" data-t="ki">gelb markierten Begriffe</span> kannst du anklicken · Steuerung: Maus oder ← → Pfeiltasten</p>
     </div>
     <div>
@@ -48,6 +55,7 @@
     </div>
   </div>
   <div class="ticker"><span class="run">+++ KI schreibt Hausarbeiten +++ KI bestellt aus Versehen 400 Luftballons +++ Toki behauptet, Goethe habe ein Gedicht über Algorithmen geschrieben +++ Ein Sprachmodell kann nicht zählen, wie viele ‚r' in ‚Erdbeere' sind +++ Dein Gehirn läuft mit 20 Watt +++ Ist das Intelligenz oder nur sehr viel Statistik? +++ Diese Website wurde von einer KI gebaut. Ja, wirklich. +++</span></div>
+  <footer class="sitefoot"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </section>
 
 <!-- ================= KARTE ================= -->
@@ -58,6 +66,7 @@
     <p>Du kannst die Level der Reihe nach spielen (empfohlen) oder springen. Jedes Level endet mit einer <b>Zweifel-Karte</b> – einer Frage, über die es sich zu streiten lohnt.</p>
     <div class="mapgrid" id="mapgrid"></div>
     <p style="margin-top:2.5rem"><button class="btn white small" id="btnReset">↺ Fortschritt zurücksetzen</button></p>
+    <footer class="sitefoot"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
   </div>
 </section>
 
@@ -619,6 +628,242 @@
       <button class="btn pink big" id="btnConfetti">🎉 Fertig!</button>
       <button class="btn white" data-go="map">🗺️ Zur Karte</button>
     </p>
+    <footer class="sitefoot"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+  </div>
+</section>
+
+<!-- ================================================================
+     DIE GEMÜTLICHE RUNDE (Kaffee & Kuchen)
+     Einfache Erklärungen ohne Fachwörter, große Schrift.
+     Direkt-Link: index.html#gemuetlich
+     ================================================================ -->
+<section class="screen level" data-level="kk" id="gemuetlich">
+
+  <!-- 1 · Willkommen -->
+  <div class="slide cover kk-cover">
+    <div class="kk-cup" aria-hidden="true">☕🍰</div>
+    <span class="tag kk-tag">Die gemütliche Runde</span>
+    <h2>Schön, dass du da bist!</h2>
+    <p class="sub">Hol dir einen Kaffee oder Tee und mach es dir bequem. Wir schauen uns jetzt ganz in Ruhe an, was es mit dieser „KI“ auf sich hat, von der gerade alle reden.</p>
+    <div class="kk-promise">
+      <div><span aria-hidden="true">🐢</span><p><b>Kein Zeitdruck.</b> Du bestimmst das Tempo.</p></div>
+      <div><span aria-hidden="true">🗣️</span><p><b>Keine Fachwörter.</b> Alles in Alltagssprache.</p></div>
+      <div><span aria-hidden="true">🧸</span><p><b>Nichts kann kaputtgehen.</b> Ausprobieren ist ausdrücklich erwünscht.</p></div>
+    </div>
+    <div class="box kk-howto">
+      <p><b>So geht's:</b> Unten rechts auf <b>„Weiter →“</b> tippen, dann kommt die nächste Seite. Mit <b>„← Zurück“</b> geht es eine Seite zurück.</p>
+      <p>Ganz oben rechts kannst du die <b>Schrift größer machen</b> 🔍, wenn du magst.</p>
+    </div>
+    <div class="toki kk-toki"><div class="bubble"><b class="who">TOKI</b>Hallo, ich bin Toki! Ich bin ein kleiner Computer-Helfer und erkläre dir heute, wie meine großen Geschwister funktionieren. Versprochen: ganz ohne Kauderwelsch. 😊</div></div>
+  </div>
+
+  <!-- 2 · Was ist KI? -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Was ist „KI“ überhaupt?</h2></div>
+    <div class="grid2">
+      <div>
+        <p><b>KI</b> ist die Abkürzung für <b>Künstliche Intelligenz</b>. Das klingt nach Zukunftsfilm, ist aber eigentlich ganz einfach:</p>
+        <p class="kk-big">KI sind Computerprogramme, die Dinge können, für die man früher einen Menschen brauchte.</p>
+        <p>Zum Beispiel: einen Brief schreiben, auf einem Foto ein Gesicht erkennen, eine Frage beantworten oder gesprochene Sprache verstehen.</p>
+        <p>Und das Wichtigste gleich vorweg: <b>Da sitzt kein kleiner Mensch im Computer.</b> Es ist ein Programm, das sehr, sehr schnell rechnen kann.</p>
+      </div>
+      <div>
+        <div class="box yellow kk-note">
+          <p><b>Warum „künstlich“?</b></p>
+          <p>Künstlich heißt hier einfach: von Menschen gemacht. Wie bei künstlichen Blumen. Die sehen echt aus, duften aber nicht. 🌷</p>
+        </div>
+        <div class="toki kk-toki"><div class="bubble"><b class="who">TOKI</b>Ich bin zum Beispiel auch so ein Programm. Ich habe keine Gefühle und keinen Kaffeedurst. Aber ich freue mich trotzdem, dass du da bist. Also … so ungefähr. 😉</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 · Wo steckt schon KI drin? -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Du benutzt KI wahrscheinlich schon längst</h2></div>
+    <p>KI ist gar nicht so neu. Sie steckt schon seit Jahren in vielen Geräten. <b>Tippe auf die Kärtchen</b>, dann erfährst du mehr. Vielleicht ist etwas dabei, das du kennst?</p>
+    <div data-widget="kk_where"></div>
+  </div>
+
+  <!-- 4 · ChatGPT -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Und was ist dieses „ChatGPT“?</h2></div>
+    <div class="grid2">
+      <div>
+        <p>Seit Ende 2022 reden alle von <b>ChatGPT</b>. Das ist ein Programm, dem man schreiben kann, fast wie eine Nachricht auf dem Handy. Und es schreibt sofort zurück, in ganzen, freundlichen Sätzen. Bei vielen kann man auch einfach sprechen.</p>
+        <p>„Chat“ ist Englisch und heißt <b>plaudern</b>. Die drei Buchstaben dahinter muss man sich nicht merken.</p>
+        <p>Es gibt viele solcher Plauder-Programme. Sie heißen zum Beispiel <b>ChatGPT</b>, <b>Gemini</b>, <b>Copilot</b> oder <b>Claude</b>. Sie funktionieren alle ganz ähnlich.</p>
+      </div>
+      <div>
+        <div class="kk-chat" aria-label="Beispiel für ein Gespräch">
+          <div class="kk-msg me">Ich habe noch Äpfel, Eier und Mehl im Haus. Was kann ich damit backen?</div>
+          <div class="kk-msg ai">Wie wäre es mit Apfelpfannkuchen? 🍎 Dafür brauchst du nur noch etwas Milch und Zucker. Soll ich dir das Rezept Schritt für Schritt aufschreiben?</div>
+        </div>
+        <div class="toki kk-toki"><div class="bubble"><b class="who">TOKI</b>Stell dir so ein Programm vor wie einen sehr belesenen Brieffreund. Er antwortet sofort und wird nie müde. Aber er flunkert manchmal. Dazu gleich mehr.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 · Lückentext -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Das große Geheimnis: ein Lückentext!</h2></div>
+    <p>Jetzt bist du dran. Wie geht der Satz weiter? <b>Tippe auf das, was dir als Erstes in den Sinn kommt.</b> Nicht lange überlegen!</p>
+    <div data-widget="kk_gaps"></div>
+  </div>
+
+  <!-- 6 · Wie hat sie gelernt? -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Woher weiß die KI das alles?</h2></div>
+    <p>Kurz gesagt: <b>vom Lesen. Sehr, sehr viel Lesen.</b> Das passiert in drei Schritten:</p>
+    <div class="kk-steps">
+      <div class="box">
+        <span class="kk-num">1</span><span class="kk-se" aria-hidden="true">📚</span>
+        <h3>Lesen, lesen, lesen</h3>
+        <p>Die KI bekommt unvorstellbar viele Texte aus dem Internet und aus Büchern. Ein Mensch bräuchte zehntausende Jahre, um so viel zu lesen, Tag und Nacht, ohne Pause.</p>
+      </div>
+      <div class="box">
+        <span class="kk-num">2</span><span class="kk-se" aria-hidden="true">🎓</span>
+        <h3>Gute Kinderstube</h3>
+        <p>Danach zeigen Menschen ihr viele Beispiele und sagen: „Diese Antwort ist hilfreich, diese ist unhöflich.“ So lernt sie, freundlich zu antworten.</p>
+      </div>
+      <div class="box">
+        <span class="kk-num">3</span><span class="kk-se" aria-hidden="true">📕</span>
+        <h3>Fertig gedruckt</h3>
+        <p>Dann ist die KI wie ein fertig gedrucktes Buch. Wenn du mit ihr plauderst, lernt sie nichts Neues dazu. Sie wird nur ab und zu durch eine neue Ausgabe ersetzt.</p>
+      </div>
+    </div>
+    <div class="toki kk-toki"><div class="bubble"><b class="who">TOKI</b>Ich habe also wahnsinnig viel gelesen, aber nie etwas selbst erlebt. Ich war noch nie im Urlaub, nie auf einer Hochzeit und habe noch nie Kuchen gegessen. 🥲</div></div>
+  </div>
+
+  <!-- 7 · Versteht sie das? -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Versteht die KI, was sie sagt?</h2></div>
+    <p>Ein Papagei kann „Guten Morgen!“ sagen. Aber weiß er, was ein Morgen ist? 🦜</p>
+    <p>Die KI ist ein bisschen wie ein unvorstellbar fleißiger Papagei, der sich Millionen Gespräche gemerkt hat. Ob in ihr nicht doch ein bisschen echtes Verstehen steckt, darüber streiten sich gerade die klügsten Köpfe der Welt. <b>Das ist wirklich noch nicht geklärt.</b></p>
+    <div class="vs">
+      <div class="box pink">
+        <span class="tag pink">Für dich</span>
+        <p><b>Zitronenkuchen</b> 🍋 Du riechst ihn fast schon. Du denkst an den Geschmack, an eine Küche, vielleicht an ein Rezept, das schon lange in der Familie weitergegeben wird.</p>
+      </div>
+      <div class="mid" aria-hidden="true">🍰</div>
+      <div class="box blue">
+        <span class="tag blue">Für die KI</span>
+        <p><b>Zitronenkuchen</b> ist ein Wort, das oft neben „Zucker“, „backen“ und „lecker“ steht. Sie hat nie etwas geschmeckt, nie etwas gerochen und vermisst niemanden.</p>
+      </div>
+    </div>
+    <div class="toki kk-toki"><div class="bubble"><b class="who">TOKI</b>Ich kann dir hundert Rezepte für Zitronenkuchen schreiben. Aber ich werde nie wissen, wie er schmeckt. Das bleibt dein Vorsprung!</div></div>
+  </div>
+
+  <!-- 8 · Flunkern -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Vorsicht: Die KI flunkert manchmal</h2></div>
+    <p>Toki erzählt dir jetzt drei Dinge und ist sich bei allen <b>ganz sicher</b>. Was meinst du: Stimmt das oder stimmt das nicht?</p>
+    <div data-widget="kk_facts"></div>
+  </div>
+
+  <!-- 9 · Wofür ist KI gut? -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Wofür KI richtig praktisch sein kann</h2></div>
+    <p>Wenn man weiß, dass sie manchmal flunkert, kann so ein Plauder-Programm eine echte Hilfe sein. Ein paar Ideen, was man ihr schreiben könnte:</p>
+    <div class="kk-ideas">
+      <div class="box"><span aria-hidden="true">✉️</span><h3>Briefe formulieren</h3><p>„Hilf mir, einen freundlichen Brief an die Hausverwaltung zu schreiben. Die Heizung ist kaputt.“</p></div>
+      <div class="box"><span aria-hidden="true">🍲</span><h3>Kochen mit Resten</h3><p>„Ich habe Kartoffeln, Lauch und Käse. Was kann ich daraus kochen?“</p></div>
+      <div class="box"><span aria-hidden="true">🤔</span><h3>Dinge erklären lassen</h3><p>„Erkläre mir in einfachen Worten, was eine Cloud ist.“</p></div>
+      <div class="box"><span aria-hidden="true">🌍</span><h3>Übersetzen</h3><p>Im Urlaub die Speisekarte fotografieren und fragen: „Was steht da drauf?“</p></div>
+      <div class="box"><span aria-hidden="true">🎁</span><h3>Geschenkideen</h3><p>„Was kann ich meinem Enkel zum Geburtstag schenken? Er mag Fußball und Kochen.“</p></div>
+      <div class="box"><span aria-hidden="true">🥂</span><h3>Reime für Feiern</h3><p>„Schreib ein lustiges Gedicht zur Goldenen Hochzeit von Gerda und Heinz.“</p></div>
+    </div>
+    <div class="box yellow kk-note"><p><b>💡 Tipp:</b> Schreib einfach so, wie du mit einem Menschen sprichst. Ganze Sätze, gern mit Bitte und Danke, das schadet nie. Und wenn die Antwort nicht passt: einfach nachfragen. Die KI wird nicht ungeduldig.</p></div>
+  </div>
+
+  <!-- 10 · Aufpassen -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Wobei du lieber aufpasst</h2></div>
+    <p>Die KI klingt <b>immer gleich überzeugt</b>, egal ob sie recht hat oder nicht. Darum gilt bei wichtigen Dingen: lieber noch einmal bei einem Menschen nachfragen.</p>
+    <div class="kk-ideas three">
+      <div class="box pink"><span aria-hidden="true">💊</span><h3>Gesundheit</h3><p>Fragen zu Medikamenten oder Beschwerden: lieber in der Arztpraxis oder Apotheke.</p></div>
+      <div class="box pink"><span aria-hidden="true">💶</span><h3>Geld &amp; Verträge</h3><p>Lieber bei der Bank oder der Verbraucherzentrale nachfragen.</p></div>
+      <div class="box pink"><span aria-hidden="true">📜</span><h3>Ämter &amp; Rechtliches</h3><p>Wichtige Briefe vor dem Abschicken von jemandem gegenlesen lassen.</p></div>
+    </div>
+    <div class="box kk-note">
+      <p><b>🔒 Und ganz wichtig: Nichts Geheimes eintippen!</b></p>
+      <p>Keine Kontonummer, keine PIN, keine Passwörter und keine Einzelheiten über Krankheiten. Alles, was man eintippt, landet bei der Firma, der das Programm gehört. Man weiß nie so genau, was sie damit macht.</p>
+    </div>
+  </div>
+
+  <!-- 11 · Bilder und Stimmen -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Fotos und Stimmen aus dem Computer</h2></div>
+    <div class="grid2">
+      <div>
+        <p>KI kann nicht nur schreiben. Sie kann auch <b>Fotos</b> von Dingen machen, die nie passiert sind, ganze <b>Videos</b> erfinden und sogar <b>Stimmen nachmachen</b>. Dafür reichen oft schon ein paar Sekunden Aufnahme, zum Beispiel aus einem Video im Internet.</p>
+        <p>2023 ging ein Foto um die Welt: der Papst in einer weißen, dicken Daunenjacke, wie ein Modestar. Viele Menschen hielten es für echt. <b>Es war von einer KI gemacht.</b></p>
+        <p class="kk-big">Nicht alles, was echt aussieht oder echt klingt, ist auch echt.</p>
+      </div>
+      <div>
+        <div class="box green kk-note">
+          <p><b>🌱 Es gibt auch schöne Seiten:</b></p>
+          <p>Menschen, die durch eine Krankheit ihre Stimme verloren haben, können mit Hilfe von KI wieder „mit ihrer eigenen Stimme“ sprechen. Dafür werden alte Aufnahmen von ihnen genutzt.</p>
+        </div>
+        <div class="toki kk-toki"><div class="bubble"><b class="who">TOKI</b>Solche Fälschungen nennt man übrigens „Deepfakes“. Das Wort hörst du bestimmt mal in den Nachrichten. Und leider nutzen das auch Betrüger. Darum geht es auf der nächsten Seite.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 · Betrug -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Achtung, Trickbetrüger! 🛡️</h2></div>
+    <p>Das hier ist vielleicht die wichtigste Seite. Nicht, weil du nicht aufpasst, sondern weil diese Tricks inzwischen so gut gemacht sind, dass sie <b>wirklich jeden</b> reinlegen können. Auch junge Leute. Probier mal aus, was du tun würdest:</p>
+    <div data-widget="kk_call"></div>
+    <div class="box kk-rules">
+      <h3>Die vier goldenen Regeln</h3>
+      <ol class="clean">
+        <li><b>🔑 Familien-Codewort ausmachen.</b> Ein Wort, das nur ihr kennt. Wer anruft und Geld will, muss es sagen können.</li>
+        <li><b>📞 Auflegen und selbst anrufen.</b> Unter der Nummer, die du schon kennst. Nicht die Rückruf-Taste drücken.</li>
+        <li><b>🚓 Die echte Polizei ruft nie mit der 110 an</b> und holt nie Geld oder Schmuck bei dir ab.</li>
+        <li><b>⏳ Wer drängelt, ist verdächtig.</b> Ein echter Notfall verträgt fünf Minuten zum Nachfragen.</li>
+      </ol>
+      <p class="muted" style="margin:0">Mehr Tipps gibt es bei der Polizei: <a href="https://www.polizei-beratung.de" target="_blank" rel="noopener">www.polizei-beratung.de</a></p>
+    </div>
+  </div>
+
+  <!-- 13 · Wörterbüchlein -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Kleines Wörterbuch für die Nachrichten</h2></div>
+    <p>Diese Wörter fallen gerade ständig im Fernsehen und in der Zeitung. <b>Tippe auf ein Wort</b>, dann steht da, was gemeint ist.</p>
+    <div data-widget="kk_words"></div>
+  </div>
+
+  <!-- 14 · Was ist gerade los? -->
+  <div class="slide">
+    <div class="kk-head"><span class="kk-step"></span><h2>Was gerade in der Welt der KI los ist</h2></div>
+    <p>Damit du beim nächsten Familienessen mitreden kannst: Das sind die großen Themen, über die gerade gesprochen wird.</p>
+    <div class="kk-news">
+      <div class="box"><span aria-hidden="true">💬</span><p><b>Fast jeder probiert es aus.</b> Hunderte Millionen Menschen auf der Welt nutzen jede Woche Plauder-Programme wie ChatGPT.</p></div>
+      <div class="box"><span aria-hidden="true">🏫</span><p><b>Schulen und Unis grübeln.</b> Wenn eine KI Hausaufgaben schreiben kann: Was sollen Kinder dann noch selbst lernen?</p></div>
+      <div class="box"><span aria-hidden="true">💼</span><p><b>Die Arbeitswelt verändert sich.</b> Manche Aufgaben übernimmt die KI, neue Aufgaben kommen dazu. Viele Menschen machen sich Sorgen um ihren Beruf.</p></div>
+      <div class="box"><span aria-hidden="true">🦾</span><p><b>KI bekommt „Hände“.</b> Neue Programme reden nicht nur, sondern erledigen selbst Dinge: im Internet suchen, Termine eintragen, etwas bestellen.</p></div>
+      <div class="box"><span aria-hidden="true">🔬</span><p><b>Hilfe für die Forschung.</b> 2024 gab es sogar einen Nobelpreis für eine KI, die vorhersagt, wie die winzigen Bausteine in unserem Körper geformt sind. Das hilft bei der Suche nach neuen Medikamenten.</p></div>
+      <div class="box"><span aria-hidden="true">⚡</span><p><b>Viel Strom.</b> Die riesigen Computer hinter der KI brauchen sehr viel Strom und Wasser zum Kühlen. Das ist ein Problem für die Umwelt.</p></div>
+      <div class="box"><span aria-hidden="true">⚖️</span><p><b>Regeln für KI.</b> Die Europäische Union hat ein eigenes Gesetz für KI gemacht. Darin steht zum Beispiel, dass Menschen erfahren sollen, wenn sie mit einer KI sprechen oder ein KI-Bild sehen.</p></div>
+      <div class="box"><span aria-hidden="true">🤝</span><p><b>Und die große Frage:</b> Wie viel wollen wir der KI überlassen, und was sollen weiterhin Menschen entscheiden? Darüber darf jede und jeder mitreden. Auch du!</p></div>
+    </div>
+  </div>
+
+  <!-- 15 · Geschafft -->
+  <div class="slide kk-end">
+    <div class="center">
+      <div class="kk-cup" aria-hidden="true">🎉</div>
+      <h2>Geschafft! Du weißt jetzt mehr über KI als die meisten.</h2>
+      <p>Hier ist das Wichtigste noch einmal auf einen Blick. Du kannst es ausdrucken und an den Kühlschrank hängen.</p>
+    </div>
+    <div data-widget="kk_fridge"></div>
+    <div class="btn-row kk-endbtns">
+      <button class="btn pink big" id="kkPrint">🖨️ Merkzettel ausdrucken</button>
+      <button class="btn white" data-kk-start>↺ Noch einmal von vorn</button>
+      <button class="btn white" data-go="start">🏠 Zur Startseite</button>
+    </div>
+    <div class="toki kk-toki"><div class="bubble"><b class="who">TOKI</b>Danke, dass du mit mir Kaffee getrunken hast! Und wenn du noch Fragen hast: Frag einfach deine Familie. Die freuen sich bestimmt darüber. 💛</div></div>
+    <footer class="sitefoot"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
   </div>
 </section>
 
@@ -714,5 +959,6 @@
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 <script src="js/levels.js"></script>
+<script src="js/gemuetlich.js"></script>
 </body>
 </html>

@@ -149,6 +149,10 @@
     $$(".screen").forEach(s => s.classList.remove("active"));
     const el = typeof id === "string" ? $("#" + id) : id;
     el.classList.add("active");
+    // Gemütliche Runde: große Schrift, ruhiges Layout (siehe gemuetlich.js)
+    const cozy = el.id === "gemuetlich";
+    document.body.classList.toggle("cozy", cozy);
+    if (window.Cozy) Cozy.onToggle(cozy);
     window.scrollTo(0, 0);
   }
   function go(where) {
@@ -205,6 +209,10 @@
     if (last) nb.textContent = cur.level >= 11 ? "Zur Karte 🗺️" : (cur.level === 10 ? "Zum Finale 🏁" : `Level ${cur.level + 1} →`);
     else nb.textContent = "Weiter →";
     $("#prevBtn").textContent = i === 0 ? "← Karte" : "← Zurück";
+    if (cur.level === "kk") {
+      nb.textContent = last ? "Fertig 🏠" : "Weiter →";
+      $("#prevBtn").textContent = i === 0 ? "← Startseite" : "← Zurück";
+    }
     if (window.Widgets && Widgets.onSlide) Widgets.onSlide(cur.level, i, s);
     sfx("click");
   }
@@ -212,6 +220,7 @@
   function next() {
     if (!cur.level) return;
     if (cur.slide < cur.slides.length - 1) return showSlide(cur.slide + 1);
+    if (cur.level === "kk") return go("start");
     completeLevel(cur.level);
     if (cur.level < 11) openLevel(cur.level + 1);
     else go("map");
@@ -219,7 +228,7 @@
   function prev() {
     if (!cur.level) return;
     if (cur.slide > 0) return showSlide(cur.slide - 1, true);
-    go("map");
+    go(cur.level === "kk" ? "start" : "map");
   }
   function completeLevel(n) {
     if (n > TOTAL_LEVELS || state.done[n]) return;
